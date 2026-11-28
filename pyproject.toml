@@ -43,6 +43,7 @@ Model-Upstream = "https://huggingface.co/MiniMaxAI/MiniMax-H3"
 
 [project.scripts]
 minimax-h3-generate = "minimax_h3_mlx.generate_cli:main"
+minimax-h3-server = "minimax_h3_mlx.server.cli:main"
 minimax-h3-doctor = "minimax_h3_mlx.doctor:main"
 minimax-h3-assets = "minimax_h3_mlx.asset_manager:main"
 minimax-h3-media-smoke = "minimax_h3_mlx.cleanroom_smoke:main"
