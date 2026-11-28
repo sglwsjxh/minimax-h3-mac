@@ -418,8 +418,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     from minimax_h3_mlx.block_cache import BlockCacheConfig
     from minimax_h3_mlx.forward_profile import ForwardPassProfiler, active_profiler, profiled_block
+    from minimax_h3_mlx.loading import load_pipeline_from_args
     from minimax_h3_mlx.media import save_frames, save_mp4, save_wav
-    from minimax_h3_mlx.pipeline import MiniMaxH3Pipeline
 
     images = None
     if args.image:
@@ -431,26 +431,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     profiler = ForwardPassProfiler() if args.forward_profile_json else None
     profile_write_error: str | None = None
     with active_profiler(profiler):
-        pipe = MiniMaxH3Pipeline.from_pretrained(
-            args.checkpoint,
-            transformer_dir=args.transformer,
-            load_vision=bool(images),
-            stream_blocks=args.stream_blocks or args.low_memory,
-            low_memory=args.low_memory,
-            text_encoder_dir=args.text_encoder,
-            turbo_lora_path=args.turbo_lora,
-            turbo_lora_alpha=args.turbo_lora_alpha,
-            turbo_lora_scale=args.turbo_lora_scale,
-            sigma_shift_video=args.sigma_shift_video,
-            sigma_shift_audio=args.sigma_shift_audio,
-            memory_limit_gb=args.memory_limit_gb,
-            stream_block_group_size=args.stream_block_group_size,
-            dense_dequant_profile=args.dense_dequant_profile,
-            dense_dequant_attention_qkv_tile_size=args.attention_qkv_tile_size,
-            dense_dequant_ffn_fc2_tile_size=args.ffn_fc2_tile_size,
-            dense_dequant_attention_out_tile_size=args.attention_out_tile_size,
-            memory_pressure_guard=args.memory_pressure_guard,
-        )
+        pipe = load_pipeline_from_args(args, load_vision=bool(images))
         result = pipe(
             args.prompt,
             duration_seconds=args.duration,
